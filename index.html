@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>آموزش قرآن هشتم - درس ۱ تا ۵ (با صوت و معنی واژگان)</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Tahoma', 'Segoe UI', sans-serif; }
+        body { background: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460); min-height: 100vh; color: #fff; padding: 20px; }
+        header { text-align: center; padding: 30px 0; background: rgba(255,255,255,0.05); border-radius: 20px; margin-bottom: 30px; border: 1px solid rgba(255,255,255,0.1); }
+        header h1 { font-size: 2.2rem; color: #e94560; text-shadow: 0 0 20px rgba(233,69,96,0.5); margin-bottom: 8px; }
+        header p { color: #aaa; font-size: 1rem; }
+        .container { max-width: 1000px; margin: 0 auto; }
+        .lessons-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; margin-bottom: 30px; }
+        .lesson-card { background: rgba(255,255,255,0.07); border-radius: 15px; padding: 22px; cursor: pointer; transition: all 0.3s ease; border: 1px solid rgba(255,255,255,0.1); position: relative; overflow: hidden; }
+        .lesson-card::before { content: ''; position: absolute; top: 0; right: 0; width: 4px; height: 100%; background: #e94560; transition: width 0.3s ease; }
+        .lesson-card:hover { transform: translateY(-4px); background: rgba(255,255,255,0.12); box-shadow: 0 10px 30px rgba(0,0,0,0.4); }
+        .lesson-card:hover::before { width: 100%; opacity: 0.12; }
+        .lesson-card.active { background: rgba(233,69,96,0.15); border-color: #e94560; }
+        .lesson-card .lesson-number { font-size: 0.85rem; color: #e94560; margin-bottom: 6px; }
+        .lesson-card h3 { font-size: 1.2rem; margin-bottom: 8px; color: #fff; }
+        .lesson-card p { font-size: 0.85rem; color: #bbb; line-height: 1.6; }
+        .content-area { background: rgba(255,255,255,0.07); border-radius: 20px; padding: 30px; border: 1px solid rgba(255,255,255,0.1); min-height: 300px; }
+        .content-area h2 { color: #e94560; font-size: 1.6rem; margin-bottom: 18px; padding-bottom: 10px; border-bottom: 2px solid rgba(233,69,96,0.3); }
+        .arabic-text { font-size: 1.5rem; line-height: 2.4; text-align: center; color: #fff; padding: 20px; background: rgba(0,0,0,0.25); border-radius: 15px; margin: 18px 0; direction: rtl; font-family: 'Traditional Arabic', 'Arial', serif; }
+        .translation { font-size: 1rem; line-height: 2; color: #ddd; text-align: justify; padding: 15px; background: rgba(255,255,255,0.04); border-radius: 10px; margin: 15px 0; }
+        .note { font-size: 0.9rem; color: #e94560; padding: 12px 15px; background: rgba(233,69,96,0.1); border-radius: 10px; border-right: 3px solid #e94560; margin: 15px 0; }
+        .placeholder { text-align: center; padding: 25px; color: #888; font-size: 0.95rem; line-height: 2; background: rgba(255,255,255,0.03); border-radius: 12px; border: 1px dashed rgba(255,255,255,0.15); margin: 15px 0; }
+        .welcome-message { text-align: center; padding: 50px 20px; color: #aaa; }
+        .welcome-message .icon { font-size: 3.5rem; margin-bottom: 18px; }
+        .welcome-message p { font-size: 1rem; line-height: 2; }
+        .back-btn { display: inline-block; margin-bottom: 15px; padding: 8px 20px; background: rgba(233,69,96,0.2); color: #e94560; border: 1px solid #e94560; border-radius: 8px; cursor: pointer; font-size: 0.85rem; transition: all 0.3s ease; }
+        .back-btn:hover { background: #e94560; color: #fff; }
+        footer { text-align: center; padding: 20px; color: #666; font-size: 0.85rem; margin-top: 30px; }
+
+        /* 音频播放器样式 */
+        .audio-box {
+            background: rgba(0,0,0,0.3);
+            border-radius: 12px;
+            padding: 15px 20px;
+            margin: 18px 0;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            flex-wrap: wrap;
+            border: 1px solid rgba(255,255,255,0.1);
+        }
+        .audio-box .audio-label {
+            color: #e94560;
+            font-size: 0.9rem;
+            white-space: nowrap;
+        }
+        .audio-box audio {
+            flex: 1;
+            min-width: 200px;
+            height: 40px;
+            accent-color: #e94560;
+        }
+        .audio-placeholder {
+            flex: 1;
+            color: #888;
+            font-size: 0.85rem;
+            font-style: italic;
+        }
+
+        /* 词义注释样式 */
+        .vocab-section {
+            margin: 18px 0;
+        }
+        .vocab-section h4 {
+            color: #e94560;
+            font-size: 1rem;
+            margin-bottom: 12px;
+            padding-right: 10px;
+            border-right: 3px solid #e94560;
+        }
+        .vocab-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(180px, 1fr));
+            gap: 10px;
+        }
+        .vocab-item {
+            background: rgba(255,255,255,0.05);
+            border-radius: 10px;
+            padding: 12px 15px;
+            border: 1px solid rgba(255,255,255,0.08);
+            transition: background 0.2s;
+        }
+        .vocab-item:hover {
+            background: rgba(233,69,96,0.1);
+        }
+        .vocab-item .arabic-word {
+            font-size: 1.15rem;
+            color: #ffd700;
+            margin-bottom: 4px;
+            font-family: 'Traditional Arabic', 'Arial', serif;
+        }
+        .vocab-item .meaning {
+            font-size: 0.85rem;
+            color: #ccc;
+            line-height: 1.5;
+        }
+
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.6rem; }
+            .arabic-text { font-size: 1.15rem; }
+            .lessons-grid { grid-template-columns: 1fr; }
+            .vocab-grid { grid-template-columns: 1fr; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>📖 آموزش قرآن هشتم</h1>
+            <p>درس‌های ۱ تا ۵ — با صوت تلاوت و معنی واژگان</p>
+        </header>
+
+        <div class="lessons-grid" id="lessonsGrid">
+            <div class="lesson-card" onclick="showLesson(1)" data-lesson="1">
+                <div class="lesson-number">درس اول</div>
+                <h3>سوره مؤمنون (۱-۴)</h3>
+                <p>ویژگی‌های مؤمنان رستگار</p>
+            </div>
+            <div class="lesson-card" onclick="showLesson(2)" data-lesson="2">
+                <div class="lesson-number">درس دوم</div>
+                <h3>سوره فرقان (۱-۱۱)</h3>
+                <p>نزول قرآن و توحید</p>
+            </div>
+            <div class="lesson-card" onclick="showLesson(3)" data-lesson="3">
+                <div class="lesson-number">درس سوم</div>
+                <h3>سوره شعراء (۱-۱۷)</h3>
+                <p>آیات ابتدایی سوره شاعران</p>
+            </div>
+            <div class="lesson-card" onclick="showLesson(4)" data-lesson="4">
+                <div class="lesson-number">درس چهارم</div>
+                <h3>سوره نمل (۵۹-۶۴)</h3>
+                <p>آیاتی از سوره مورچگان</p>
+            </div>
+            <div class="lesson-card" onclick="showLesson(5)" data-lesson="5">
+                <div class="lesson-number">درس پنجم</div>
+                <h3>سوره قصص (۱-۱۳)</h3>
+                <p>آیات ابتدایی سوره داستان‌ها</p>
+            </div>
+        </div>
+
+        <div class="content-area" id="contentArea">
+            <div class="welcome-message">
+                <div class="icon">🕌</div>
+                <p>برای مشاهده محتوای هر درس، روی کارت مورد نظر کلیک کنید.</p>
+            </div>
+        </div>
+
+        <footer>ساخته شده برای آموزش قرآن پایه هشتم</footer>
+    </div>
+
+    <script>
+        // ============================================================
+        // 音频地址：请替换为实际可用的音频链接
+        // 官方音频来自 رشد 网站 (roshd.ir)，但搜索结果中未给出直接 URL
+        // 你可以从 رشد 网站下载音频后填入本地路径，或使用在线 Quran 音频 API
+        // ============================================================
+        const AUDIO_URLS = {
+            1: "https://example.com/audio/momenoon-1-4.mp3",   // 替换为实际地址
+            2: "https://example.com/audio/furqan-1-11.mp3",    // 替换为实际地址
+            3: "https://example.com/audio/shora-1-17.mp3",     // 替换为实际地址
+            4: "https://example.com/audio/naml-59-64.mp3",     // 替换为实际地址
+            5: "https://example.com/audio/qasas-1-13.mp3"      // 替换为实际地址
+        };
+
+        const lessons = {
+            1: {
+                title: "درس اول: سوره مؤمنون (آیات ۱ تا ۴)",
+                arabic: "قَدْ أَفْلَحَ الْمُؤْمِنُونَ ﴿١﴾ الَّذِينَ هُمْ فِي صَلَاتِهِمْ خَاشِعُونَ ﴿٢﴾ وَالَّذِينَ هُمْ عَنِ اللَّغْوِ مُعْرِضُونَ ﴿٣﴾ وَالَّذِينَ هُمْ لِلزَّكَاةِ فَاعِلُونَ ﴿٤﴾",
+                translation: "به راستی که مؤمنان رستگار شدند. همانان که در نمازشان فروتنند. و آنان که از بیهوده رویگردانند. و آنان که زکات می‌پردازند.",
+                note: "این آیات ویژگی‌های مؤمنان راستین را بیان می‌کند: خشوع در نماز، دوری از بیهودگی و پرداخت زکات.",
+                vocab: [
+                    { word: "أَفْلَحَ", meaning: "رستگار شد، پیروز شد، به آرزو رسید" },
+                    { word: "الْمُؤْمِنُونَ", meaning: "مؤمنان، باورمندان" },
+                    { word: "خَاشِعُونَ", meaning: "فروتنان، خاضعان در نماز" },
+                    { word: "اللَّغْوِ", meaning: "بیهوده، یاوه، کار و سخن بی‌فایده" },
+                    { word: "مُعْرِضُونَ", meaning: "رویگردانان، اعراض‌کنندگان" },
+                    { word: "لِلزَّكَاةِ", meaning: "برای زکات" },
+                    { word: "فَاعِلُونَ", meaning: "انجام‌دهندگان، پرداخت‌کنندگان" }
+                ]
+            },
+            2: {
+                title: "درس دوم: سوره فرقان (آیات ۱ تا ۱۱)",
+                arabic: "تَبَارَكَ الَّذِي نَزَّلَ الْفُرْقَانَ عَلَى عَبْدِهِ لِيَكُونَ لِلْعَالَمِينَ نَذِيرًا ﴿١﴾ الَّذِي لَهُ مُلْكُ السَّمَاوَاتِ وَالْأَرْضِ وَلَمْ يَتَّخِذْ وَلَدًا وَلَمْ يَكُنْ لَهُ شَرِيكٌ فِي الْمُلْكِ وَخَلَقَ كُلَّ شَيْءٍ فَقَدَّرَهُ تَقْدِيرًا ﴿٢﴾",
+                translation: "بزرگ و خجسته است کسی که بر بنده خود فرقان (کتاب جداسازنده حق از باطل) را نازل فرمود تا برای جهانیان هشداردهنده‌ای باشد. همان کس که فرمانروایی آسمان‌ها و زمین از آن اوست و فرزندی اختیار نکرده و برای او شریکی در فرمانروایی نبوده است و هر چیزی را آفریده و بدان گونه که درخور آن بوده اندازه‌گیری کرده است.",
+                note: "سوره فرقان درباره عظمت قرآن و یگانگی خداوند است.",
+                vocab: [
+                    { word: "تَبَارَكَ", meaning: "بزرگ و خجسته است، پربرکت است" },
+                    { word: "الْفُرْقَانَ", meaning: "فرقان، جداسازنده حق از باطل (قرآن)" },
+                    { word: "نَذِيرًا", meaning: "هشداردهنده، بیم‌دهنده" },
+                    { word: "مُلْكُ", meaning: "فرمانروایی، پادشاهی" },
+                    { word: "شَرِيكٌ", meaning: "شریک، همتا" },
+                    { word: "فَقَدَّرَهُ", meaning: "اندازه‌گیری کرد، تقدیر کرد" }
+                ],
+                placeholderVocab: "معنی واژگان کامل این درس در نتایج جستجو موجود نبود. واژگان بالا از آیات ۱ و ۲ استخراج شده است."
+            },
+            3: {
+                title: "درس سوم: سوره شعراء (آیات ۱ تا ۱۷)",
+                arabic: "",
+                translation: "",
+                note: "طبق منابع آموزشی رشد، درس سوم به آیات ۱ تا ۱۷ سوره شعراء اختصاص دارد و فایل صوتی آموزشی آن در سایت رشد موجود است [citation:28].",
+                placeholder: "متن آیات و ترجمه این درس در نتایج جستجو موجود نبود. لطفاً به کتاب درسی مراجعه کنید.",
+                placeholderVocab: "معنی واژگان این درس در نتایج جستجو موجود نبود."
+            },
+            4: {
+                title: "درس چهارم: سوره نمل (آیات ۵۹ تا ۶۴)",
+                arabic: "",
+                translation: "",
+                note: "طبق منابع آموزشی رشد، درس چهارم به آیات ۵۹ تا ۶۴ سوره نمل اختصاص دارد و فایل صوتی آموزشی آن در سایت رشد موجود است [citation:29].",
+                placeholder: "متن آیات و ترجمه این درس در نتایج جستجو موجود نبود. لطفاً به کتاب درسی مراجعه کنید.",
+                placeholderVocab: "معنی واژگان این درس در نتایج جستجو موجود نبود."
+            },
+            5: {
+                title: "درس پنجم: سوره قصص (آیات ۱ تا ۱۳)",
+                arabic: "",
+                translation: "",
+                note: "طبق منابع آموزشی، درس پنجم به آیات ۱ تا ۱۳ سوره قصص اختصاص دارد.",
+                placeholder: "متن آیات و ترجمه این درس در نتایج جستجو موجود نبود. لطفاً به کتاب درسی مراجعه کنید.",
+                placeholderVocab: "معنی واژگان این درس در نتایج جستجو موجود نبود."
+            }
+        };
+
+        function showLesson(num) {
+            document.querySelectorAll('.lesson-card').forEach(c => c.classList.remove('active'));
+            const card = document.querySelector(`[data-lesson="${num}"]`);
+            if (card) card.classList.add('active');
+
+            const lesson = lessons[num];
+            const area = document.getElementById('contentArea');
+            const audioUrl = AUDIO_URLS[num];
+
+            let html = `<button class="back-btn" onclick="goHome()">← بازگشت به لیست دروس</button>
+                        <h2>${lesson.title}</h2>`;
+
+            // 音频播放器
+            html += `<div class="audio-box">
+                        <span class="audio-label">🎧 تلاوت صوتی:</span>`;
+            if (audioUrl && !audioUrl.includes('example.com')) {
+                html += `<audio controls src="${audioUrl}">
+                            مرورگر شما از پخش صدا پشتیبانی نمی‌کند.
+                         </audio>`;
+            } else {
+                html += `<span class="audio-placeholder">⚠️ آدرس音频占位 — 请替换为实际音频链接（可从 رشد 网站获取）</span>`;
+            }
+            html += `</div>`;
+
+            if (lesson.arabic) {
+                html += `<div class="arabic-text">${lesson.arabic}</div>`;
+            }
+            if (lesson.translation) {
+                html += `<div class="translation">${lesson.translation}</div>`;
+            }
+            if (lesson.placeholder) {
+                html += `<div class="placeholder">📝 ${lesson.placeholder}</div>`;
+            }
+
+            // 词义注释区域
+            html += `<div class="vocab-section">
+                        <h4>📚 معنی واژگان</h4>`;
+            if (lesson.vocab && lesson.vocab.length > 0) {
+                html += `<div class="vocab-grid">`;
+                lesson.vocab.forEach(v => {
+                    html += `<div class="vocab-item">
+                                <div class="arabic-word">${v.word}</div>
+                                <div class="meaning">${v.meaning}</div>
+                             </div>`;
+                });
+                html += `</div>`;
+            }
+            if (lesson.placeholderVocab) {
+                html += `<div class="placeholder" style="margin-top:10px;">📝 ${lesson.placeholderVocab}</div>`;
+            }
+            html += `</div>`;
+
+            html += `<div class="note">📌 ${lesson.note}</div>`;
+
+            area.innerHTML = html;
+            area.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }
+
+        function goHome() {
+            document.querySelectorAll('.lesson-card').forEach(c => c.classList.remove('active'));
+            document.getElementById('contentArea').innerHTML = `
+                <div class="welcome-message">
+                    <div class="icon">🕌</div>
+                    <p>برای مشاهده محتوای هر درس، روی کارت مورد نظر کلیک کنید.</p>
+                </div>
+            `;
+        }
+    </script>
+</body>
+</html>
